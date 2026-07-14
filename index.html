@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Starting Soon</title>
+
+<style>
+html,body{
+    margin:0;
+    width:100%;
+    height:100%;
+    background:transparent;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+}
+
+#title{
+    position:absolute;
+    top:90px;
+    left:70px;
+    color:#fff;
+    font-size:56px;
+    font-weight:400;
+}
+
+#timer{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    color:#fff;
+    font-size:220px;
+    font-weight:900;
+}
+</style>
+</head>
+
+<body>
+
+<div id="title">СТРИМ НАЧНЕТСЯ ЧЕРЕЗ</div>
+<div id="timer">05:00</div>
+
+<script>
+let seconds = 300;
+
+function updateTimer() {
+    const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+    const s = String(seconds % 60).padStart(2, '0');
+    document.getElementById('timer').textContent = `${m}:${s}`;
+
+    if (seconds > 0) seconds--;
+}
+
+updateTimer();
+setInterval(updateTimer, 1000);
+</script>
+
+</body>
+</html>
